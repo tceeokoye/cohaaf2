@@ -1,0 +1,15 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/(routes)/about/page": "app/(routes)/about/page.js",
+  "/(routes)/blog/page": "app/(routes)/blog/page.js",
+  "/(routes)/campaigns/page": "app/(routes)/campaigns/page.js",
+  "/(routes)/contact/page": "app/(routes)/contact/page.js",
+  "/admin/analytics/page": "app/admin/analytics/page.js",
+  "/admin/blog/page": "app/admin/blog/page.js",
+  "/(routes)/gallery/page": "app/(routes)/gallery/page.js",
+  "/admin/gallery/page": "app/admin/gallery/page.js",
+  "/admin/campaigns/page": "app/admin/campaigns/page.js",
+  "/admin/login/page": "app/admin/login/page.js",
+  "/admin/page": "app/admin/page.js"
+}

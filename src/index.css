@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* COHAAF Brand Colors - Deep Navy Blue from logo */
+    --background: 45 30% 97%;
+    --foreground: 235 45% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 235 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 235 45% 15%;
+
+    /* Deep Navy from logo */
+    --primary: 235 45% 25%;
+    --primary-foreground: 45 30% 97%;
+
+    /* Warm Gold/Amber accent */
+    --secondary: 35 85% 55%;
+    --secondary-foreground: 235 45% 15%;
+
+    --muted: 45 20% 92%;
+    --muted-foreground: 235 25% 40%;
+
+    /* Warm accent for CTAs */
+    --accent: 25 90% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 15% 85%;
+    --input: 45 15% 85%;
+    --ring: 235 45% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --warm-cream: 45 30% 97%;
+    --earth-brown: 25 40% 30%;
+    --hope-gold: 40 95% 55%;
+    --sunset-orange: 25 90% 55%;
+    --soft-navy: 235 35% 35%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(235 45% 20%) 0%, hsl(235 35% 35%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(25 90% 50%) 0%, hsl(40 95% 55%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(235, 45%, 15%, 0.7) 0%, hsla(235, 45%, 15%, 0.4) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsla(235, 45%, 15%, 0.1);
+    --shadow-medium: 0 8px 30px hsla(235, 45%, 15%, 0.15);
+    --shadow-glow: 0 0 40px hsla(40, 95%, 55%, 0.3);
+
+    --sidebar-background: 45 30% 97%;
+    --sidebar-foreground: 235 45% 15%;
+    --sidebar-primary: 235 45% 25%;
+    --sidebar-primary-foreground: 45 30% 97%;
+    --sidebar-accent: 45 20% 92%;
+    --sidebar-accent-foreground: 235 45% 15%;
+    --sidebar-border: 45 15% 85%;
+    --sidebar-ring: 235 45% 25%;
+  }
+
+  .dark {
+    --background: 235 45% 8%;
+    --foreground: 45 30% 95%;
+
+    --card: 235 40% 12%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 235 40% 12%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 40 95% 55%;
+    --primary-foreground: 235 45% 10%;
+
+    --secondary: 235 35% 25%;
+    --secondary-foreground: 45 30% 95%;
+
+    --muted: 235 35% 18%;
+    --muted-foreground: 45 20% 70%;
+
+    --accent: 25 90% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 235 35% 20%;
+    --input: 235 35% 20%;
+    --ring: 40 95% 55%;
+
+    --sidebar-background: 235 45% 10%;
+    --sidebar-foreground: 45 30% 95%;
+    --sidebar-primary: 40 95% 55%;
+    --sidebar-primary-foreground: 235 45% 10%;
+    --sidebar-accent: 235 35% 18%;
+    --sidebar-accent-foreground: 45 30% 95%;
+    --sidebar-border: 235 35% 20%;
+    --sidebar-ring: 40 95% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-geist antialiased;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-warm);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-medium);
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-md;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .bg-shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(40, 95%, 55%, 0.1) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+}

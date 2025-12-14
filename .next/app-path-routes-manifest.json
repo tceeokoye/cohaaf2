@@ -1,0 +1,15 @@
+{
+  "/_not-found/page": "/_not-found",
+  "/page": "/",
+  "/(routes)/about/page": "/about",
+  "/(routes)/blog/page": "/blog",
+  "/(routes)/campaigns/page": "/campaigns",
+  "/(routes)/contact/page": "/contact",
+  "/admin/analytics/page": "/admin/analytics",
+  "/admin/blog/page": "/admin/blog",
+  "/(routes)/gallery/page": "/gallery",
+  "/admin/gallery/page": "/admin/gallery",
+  "/admin/campaigns/page": "/admin/campaigns",
+  "/admin/login/page": "/admin/login",
+  "/admin/page": "/admin"
+}
