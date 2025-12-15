@@ -1,8 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
 import Image from "next/image";
+import CountUp from "react-countup";
 
 interface ImportedImage {
   src: string;
@@ -16,42 +22,64 @@ interface PageHeroProps {
   badge: string;
   title: string;
   subtitle: string;
+  stats?: Array<{
+    value: number;
+    label: string;
+    prefix?: string;
+    suffix?: string;
+  }>;
 }
 
-export default function PageHero({ images, badge, title, subtitle }: PageHeroProps) {
+export default function PageHero({
+  images,
+  badge,
+  title,
+  subtitle,
+  stats,
+}: PageHeroProps) {
   const [currentImage, setCurrentImage] = useState(0);
+  const [showStats, setShowStats] = useState(false);
 
-  // Normalize images: convert imported images to string URLs
   const normalizedImages = (images || [])
     .map((img) => {
       if (!img) return "";
       if (typeof img === "string") return img;
       return img.src ?? "";
     })
-    .filter(Boolean); // remove empty strings
+    .filter(Boolean);
 
+  // Auto-slide images every 4 seconds
   useEffect(() => {
     if (normalizedImages.length <= 1) return;
-
     const interval = setInterval(() => {
       setCurrentImage((prev) => (prev + 1) % normalizedImages.length);
-    }, 3000);
-
+    }, 4000);
     return () => clearInterval(interval);
   }, [normalizedImages.length]);
 
+  const { scrollY } = useScroll();
+  const yTranslate = useTransform(scrollY, [0, 400], [0, -80]);
+  const scaleTransform = useTransform(scrollY, [0, 400], [1, 1.05]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowStats(true), 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden">
-      {/* Background Images with Animation */}
+    <section className="relative min-h-[80vh] flex flex-col justify-center overflow-hidden">
+      {/* Background Images Carousel with Parallax */}
+      {/* Background Images Carousel with Parallax */}
       <AnimatePresence mode="sync">
         {normalizedImages[currentImage] && (
           <motion.div
             key={currentImage}
+            style={{ y: yTranslate, scale: scaleTransform }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-            className="absolute inset-0"
+            transition={{ duration: 1, ease: "easeInOut" }}
+            className="absolute inset-0 w-full h-full"
           >
             <Image
               src={normalizedImages[currentImage]}
@@ -59,79 +87,82 @@ export default function PageHero({ images, badge, title, subtitle }: PageHeroPro
               fill
               className="object-cover w-full h-full"
               priority
+              loading="eager"
             />
+            {/* Darker overlay */}
+            <div className="absolute inset-0 bg-black/60" />
+
+            {/* Optional subtle gradient at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/40 via-primary/30 to-transparent" />
-
-      {/* Decorative Animated Elements */}
-      <motion.div
-        className="absolute top-20 right-20 w-64 h-64 rounded-full bg-secondary/20 blur-3xl"
-        animate={{ x: [0, 50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-20 left-10 w-48 h-48 rounded-full bg-accent/20 blur-3xl"
-        animate={{ x: [0, -30, 0], y: [0, 40, 0], scale: [1, 1.3, 1] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Floating Particles */}
-      {[...Array(6)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-2 h-2 rounded-full bg-secondary/40"
-          style={{ left: `${15 + i * 15}%`, top: `${20 + (i % 3) * 25}%` }}
-          animate={{ y: [0, -30, 0], opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: 3 + i * 0.5, repeat: Infinity, delay: i * 0.3, ease: "easeInOut" }}
-        />
-      ))}
-
-      {/* Content */}
-      <div className="container-custom relative z-10 py-32 md:py-40">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-3xl mx-auto"
+      {/* Hero Content */}
+      <div className="container-custom relative z-10 py-32 md:py-40 text-center flex flex-col items-center">
+        <motion.span
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="inline-block px-4 py-1.5 rounded-full bg-secondary/30 text-secondary text-sm font-medium mb-6 backdrop-blur-sm"
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-block px-4 py-1.5 rounded-full bg-secondary/20 text-secondary text-sm font-medium mb-6 backdrop-blur-sm"
-          >
-            {badge}
-          </motion.span>
-          <motion.h1
+          {badge}
+        </motion.span>
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-xl"
+        >
+          {title}
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="text-lg md:text-xl text-white/90 max-w-3xl drop-shadow-md"
+        >
+          {subtitle}
+        </motion.p>
+
+        {/* Stats */}
+        {stats && showStats && (
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6"
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6 text-center w-full max-w-4xl"
           >
-            {title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg text-primary-foreground/80"
-          >
-            {subtitle}
-          </motion.p>
-        </motion.div>
+            {stats.map((stat, i) => (
+              <div key={i} className="flex flex-col items-center">
+                <span className="text-2xl md:text-3xl font-bold text-secondary drop-shadow-sm">
+                  <CountUp
+                    end={stat.value}
+                    duration={2.5}
+                    separator=","
+                    prefix={stat.prefix || ""}
+                    suffix={stat.suffix || ""}
+                  />
+                </span>
+                <span className="text-sm md:text-base text-white/90">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        )}
       </div>
 
       {/* Bottom Wave */}
       <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 120" className="w-full h-auto" preserveAspectRatio="none">
+        <svg
+          viewBox="0 0 1440 120"
+          className="w-full h-auto"
+          preserveAspectRatio="none"
+        >
           <motion.path
             d="M0,64 C360,120 720,0 1080,64 C1260,96 1380,96 1440,80 L1440,120 L0,120 Z"
             fill="hsl(var(--background))"
-            initial={{ d: "M0,64 C360,120 720,0 1080,64 C1260,96 1380,96 1440,80 L1440,120 L0,120 Z" }}
             animate={{
               d: [
                 "M0,64 C360,120 720,0 1080,64 C1260,96 1380,96 1440,80 L1440,120 L0,120 Z",
@@ -143,21 +174,6 @@ export default function PageHero({ images, badge, title, subtitle }: PageHeroPro
           />
         </svg>
       </div>
-
-      {/* Image Indicators */}
-      {normalizedImages.length > 1 && (
-        <div className="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
-          {normalizedImages.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentImage(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentImage ? "bg-secondary w-6" : "bg-primary-foreground/50 hover:bg-primary-foreground/70"
-              }`}
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }
