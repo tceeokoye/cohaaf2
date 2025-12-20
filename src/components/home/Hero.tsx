@@ -124,7 +124,7 @@ export const Hero = () => {
                 {slide.subtitle}
               </motion.p>
 
-              <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.6}} className="flex flex-wrap gap-4">
+              <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.6}} className="flex flex-wrap gap-4 mb-40 md:mb-0">
                 <Link href="/campaigns"><motion.div whileHover={{y:-4, scale:1.05}} whileTap={{scale:0.96}}>
                   <Button variant="hero" size="xl">Our Campaigns <ArrowRight size={20}/></Button>
                 </motion.div></Link>
