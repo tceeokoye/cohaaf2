@@ -4,7 +4,6 @@ import Providers from "./providers";
 import "@/index.css";
 import ClientRootWrapper from "./ClientRootWrapper";
 import { AnimatePresence } from "framer-motion";
-
 export const metadata: Metadata = {
   title: "COHAAF - Chizaram Ogazi Hope and Aid Foundation",
   description:
@@ -12,21 +11,25 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://cohaaf.org"),
 
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+    ],
+    shortcut: "/favicon-32x32.png",
+    apple: "/apple-touch-icon.png",
   },
 
   openGraph: {
     title: "COHAAF - Hope and Aid for Africa",
     description:
       "Building hope, transforming lives across African communities.",
-    images: ["/favicon.png"],
+    images: ["/favicon-32x32.png"],
   },
 
   twitter: {
     card: "summary_large_image",
-    images: ["/favicon.png"],
+    images: ["/favicon-32x32.png"],
   },
 };
 
@@ -38,6 +41,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href="/favicon.png" />
+        <title> COHAAF Hope & Aid Foundation</title>
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-WLQZJGZX9B"
@@ -55,7 +60,7 @@ export default function RootLayout({
         </Script>
       </head>
 
-      <body>
+      <body className="w-full overflow-x-hidden">
         <AnimatePresence mode="wait">
           <Providers>
             <ClientRootWrapper>{children}</ClientRootWrapper>
