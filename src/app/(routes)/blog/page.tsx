@@ -15,14 +15,42 @@ import team from "@/assets/team.jpg";
 import heroBlog from "@/assets/hero-blog.jpg";
 import event3 from "@/assets/event-3.jpg";
 import event6 from "@/assets/event-6.jpg";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { setBlogs } from "@/store/slices/blogSlice";
+import { toast } from "sonner";
 
 export default function Blog() {
   const router = useRouter();
+   const dispatch = useDispatch();
 
+
+  const [loading, setLoading] = useState(true);
   const blogs = useSelector((state: RootState) => state.blog.blogs);
+
+
+   const fetchBlogs = async () => {
+      setLoading(true);
+      try {
+        const res = await fetch("/api/v1/admin/blog/get");
+        const data = await res.json();
+        if (!data.success)
+          throw new Error(data.message || "Failed to fetch blogs");
+        console.log("dtatata", data.blogs);
+        dispatch(setBlogs(data.blogs));
+      } catch (err: any) {
+        toast.error(err.message || "Failed to load blogs");
+        console.log("error", err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+  
+    useEffect(() => {
+      fetchBlogs();
+    }, []);
 
   const featuredBlog = blogs.find((blog) => blog.featured);
   const regularPosts = blogs.filter((blog) => !blog.featured);
