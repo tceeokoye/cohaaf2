@@ -62,7 +62,7 @@ export default function BlogReadMorePage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-8 border-b border-border pb-4"
           >
-            <div className="flex items-center gap-4 text-sm text-muted-foreground">
+            <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
               <div className="flex items-center gap-1">
                 <User size={14} /> {post.author}
               </div>
@@ -78,7 +78,7 @@ export default function BlogReadMorePage() {
                 <Clock size={14} /> {post.readTime}
               </div>
             </div>
-            <div className="flex items-center gap-2 text-sm">
+            <div className="flex flex-wrap items-center gap-2 text-sm">
               {post.tags?.map((tag) => (
                 <span
                   key={tag}
