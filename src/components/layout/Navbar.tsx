@@ -81,11 +81,7 @@ export const Navbar = () => {
 
           {/* ================= CTA Buttons ================= */}
           <div className="hidden lg:flex items-center gap-4">
-            <Link href="/admin">
-              <Button variant="ghost" size="sm">
-                Admin
-              </Button>
-            </Link>
+          
             <Link href="/campaigns">
               <Button variant="nav-cta" size="default">
                 Donate Now
@@ -137,11 +133,7 @@ export const Navbar = () => {
               ))}
 
               <div className="pt-4 flex flex-col gap-2">
-                <Link href="/admin" onClick={() => setIsOpen(false)}>
-                  <Button variant="outline" className="w-full">
-                    Admin Panel
-                  </Button>
-                </Link>
+                
                 <Link href="/contact" onClick={() => setIsOpen(false)}>
                   <Button variant="nav-cta" className="w-full">
                     Donate Now
