@@ -106,12 +106,19 @@
     --sidebar-ring: 40 95% 55%;
   }
 }
+  @layer base {
+
+}
 
 @layer base {
   * {
     @apply border-border;
   }
 
+    a,
+  button {
+    @apply cursor-pointer outline-none transition-all duration-300 ease-in-out hover:scale-105;
+  }
   html {
     scroll-behavior: smooth;
   }
@@ -130,6 +137,13 @@
   .bg-gradient-hero {
     background: var(--gradient-hero);
   }
+  .hover-scale {
+  @apply transition-transform duration-300 ease-in-out;
+}
+
+.hover-scale:hover {
+  @apply scale-105;
+}
 
   .bg-gradient-warm {
     background: var(--gradient-warm);
@@ -160,6 +174,7 @@
     @apply bg-card/80 backdrop-blur-md;
   }
 
+  
   .section-padding {
     @apply py-16 md:py-24 lg:py-32;
   }

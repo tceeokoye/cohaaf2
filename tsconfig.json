@@ -45,7 +45,7 @@
     "**/*.tsx",
     "next-env.d.ts",
     ".next/types/**/*.ts"
-, "src/app/_not-found"  ],
+, "src/app/_not-found", "hashPassword.cjs"  ],
   "exclude": [
     "node_modules",
     "vite.config.ts",

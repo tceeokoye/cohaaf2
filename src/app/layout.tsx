@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import Providers from "./providers";
 import "@/index.css";
 import ClientRootWrapper from "./ClientRootWrapper";
+import { AnimatePresence } from "framer-motion";
 
 export const metadata: Metadata = {
   title: "COHAAF - Chizaram Ogazi Hope and Aid Foundation",
@@ -17,7 +19,8 @@ export const metadata: Metadata = {
 
   openGraph: {
     title: "COHAAF - Hope and Aid for Africa",
-    description: "Building hope, transforming lives across African communities.",
+    description:
+      "Building hope, transforming lives across African communities.",
     images: ["/favicon.png"],
   },
 
@@ -27,13 +30,37 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
+      <head>
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-WLQZJGZX9B"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-WLQZJGZX9B', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
+      </head>
+
       <body>
-        <Providers>
-          <ClientRootWrapper>{children}</ClientRootWrapper>
-        </Providers>
+        <AnimatePresence mode="wait">
+          <Providers>
+            <ClientRootWrapper>{children}</ClientRootWrapper>
+          </Providers>
+        </AnimatePresence>
       </body>
     </html>
   );

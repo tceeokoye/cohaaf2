@@ -1,19 +1,17 @@
 "use client";
 
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "sonner"; // latest package
+import ClientProvider from "@/components/store/client-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-export default function Providers({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+
+export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      {children}
-    </TooltipProvider>
+    <ClientProvider>
+      <TooltipProvider>
+        <Toaster richColors position="top-right" duration={2000} />
+        {children}
+      </TooltipProvider>
+    </ClientProvider>
   );
 }
