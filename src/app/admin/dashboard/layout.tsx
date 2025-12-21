@@ -48,7 +48,7 @@ export default function AdminLayout({
       {/* Sidebar */}
       <aside className="hidden lg:flex flex-col w-64  border-r border-border">
         <div className="h-20 flex items-center px-6 border-b border-border">
-          <Link href="/admin" className="flex items-center gap-3">
+          <Link href="/admin/dashboard" className="flex items-center gap-3">
             <img src={logo.src} alt="COHAAF" className="h-10" />
             <div>
               <p className="font-bold">COHAAF</p>
@@ -103,7 +103,7 @@ export default function AdminLayout({
           </button>
 
           <div className="h-20 md:hidden flex items-center px-6 border-b border-border">
-            <Link href="/admin" className="flex items-center gap-3">
+            <Link href="/admin/dashboard" className="flex items-center gap-3">
               <img src={logo.src} alt="COHAAF" className="h-10" />
               <div>
                 <p className="font-bold">COHAAF</p>
