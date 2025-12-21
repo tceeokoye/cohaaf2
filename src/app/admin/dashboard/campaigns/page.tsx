@@ -52,7 +52,7 @@ export default function AdminCampaigns() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="flex items-center justify-between"
+        className="flex flex-col md:flex-row gap-4 md:items-center md:justify-between"
       >
         <div>
           <h1 className="text-3xl font-bold text-foreground">Campaigns</h1>

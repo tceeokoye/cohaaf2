@@ -11,12 +11,15 @@ import { CTA } from "@/components/home/CTA";
 export default function Home() {
   return (
     <Layout>
-      <Hero />
-      <Mission />
-      <FeaturedCampaigns />
-      <Impact />
-      <Testimonials />
-      <CTA />
+   
+        {" "}
+        <Hero />
+        <Mission />
+        <FeaturedCampaigns />
+        <Impact />
+        <Testimonials />
+        <CTA />
+     
     </Layout>
   );
 }

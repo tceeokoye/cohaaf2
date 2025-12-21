@@ -16,7 +16,7 @@ export default function PageTransition({
         duration: 0.35,
         ease: "easeOut",
       }}
-      className="h-full"
+      className="h-full mb-40"
     >
       {children}
     </motion.div>

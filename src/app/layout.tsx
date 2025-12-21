@@ -60,7 +60,7 @@ export default function RootLayout({
         </Script>
       </head>
 
-      <body className="w-full overflow-x-hidden">
+      <body className="w-full ">
         <AnimatePresence mode="wait">
           <Providers>
             <ClientRootWrapper>{children}</ClientRootWrapper>

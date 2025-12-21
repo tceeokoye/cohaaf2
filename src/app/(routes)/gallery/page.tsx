@@ -84,27 +84,29 @@ export default function Gallery() {
       />
 
       {/* Filters */}
-      <section className="py-8 border-b border-border sticky top-20 bg-background/95 z-40">
-        <div className="container-custom flex gap-2 overflow-x-auto">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-4 py-2 rounded-full text-sm ${
-                filter === cat
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      </section>
+      <div className=" overflow-hidden sticky -top-[24.28px]  z-40 bg-background/95 px-6 -mx-6  border-b border-border ">
+        <section className=" border-b w-full overflow-x-auto border-border ">
+          <div className="flex py-6 items-center gap-2 overflow-x-auto">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                className={`px-4 py-2 rounded-full text-sm ${
+                  filter === cat
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* Gallery Grid */}
       <section className="section-padding">
-        <div className="container-custom">
+        <div className="container-custom ">
           <AnimatePresence mode="popLayout">
             {filteredItems.length === 0 ? (
               <motion.div
