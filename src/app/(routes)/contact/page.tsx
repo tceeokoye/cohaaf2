@@ -58,7 +58,7 @@ export default function Contact() {
   };
 
   return (
-    <Layout>
+    <Layout className="overflow-x-hidden">
       <PageHero
         images={[heroContact, community1, event8]}
         badge="Get in Touch"
@@ -110,7 +110,7 @@ export default function Contact() {
                     <h3 className="font-semibold text-foreground mb-1">
                       Phone
                     </h3>
-                    <p className="text-muted-foreground">+234 XXX XXX XXXX</p>
+                    <p className="text-muted-foreground">+234 803 625 9170</p>
                   </div>
                 </div>
 
@@ -156,28 +156,7 @@ export default function Contact() {
                   elderly, and rural communities. Every contribution makes a
                   difference.
                 </p>
-                <div className="space-y-2 text-sm">
-                  <p>
-                    <span className="font-medium text-foreground">Bank:</span>{" "}
-                    <span className="text-muted-foreground">
-                      First Bank of Nigeria
-                    </span>
-                  </p>
-                  <p>
-                    <span className="font-medium text-foreground">
-                      Account Name:
-                    </span>{" "}
-                    <span className="text-muted-foreground">
-                      COHAAF Foundation
-                    </span>
-                  </p>
-                  <p>
-                    <span className="font-medium text-foreground">
-                      Account Number:
-                    </span>{" "}
-                    <span className="text-muted-foreground">XXXXXXXXXX</span>
-                  </p>
-                </div>
+                
               </div>
             </motion.div>
 

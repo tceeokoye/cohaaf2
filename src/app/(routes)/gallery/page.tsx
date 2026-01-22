@@ -75,7 +75,7 @@ export default function Gallery() {
         );
 
   return (
-    <Layout>
+    <Layout className="">
       <PageHero
         images={[heroGallery, event1, event9, community1]}
         badge="Our Gallery"
@@ -84,9 +84,9 @@ export default function Gallery() {
       />
 
       {/* Filters */}
-      <div className=" overflow-hidden sticky -top-[24.28px]  z-40 bg-background/95 px-6 -mx-6  border-b border-border ">
-        <section className=" border-b w-full overflow-x-auto border-border ">
-          <div className="flex py-6 items-center gap-2 overflow-x-auto">
+      <div className="sticky overflow-x-hidden w-full top-[64px] z-40 bg-background/95 px-10 flex  md:-mx-6  border-b border-border">
+        <section className=" border-b w-full overflow-x-auto border-border  ">
+          <div className="flex py-6 items-center gap-2 overflow-x-auto md:overflow-x-hidden">
             {categories.map((cat) => (
               <button
                 key={cat}

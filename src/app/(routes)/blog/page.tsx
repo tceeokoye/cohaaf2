@@ -24,33 +24,31 @@ import { toast } from "sonner";
 
 export default function Blog() {
   const router = useRouter();
-   const dispatch = useDispatch();
-
+  const dispatch = useDispatch();
 
   const [loading, setLoading] = useState(true);
   const blogs = useSelector((state: RootState) => state.blog.blogs);
 
+  const fetchBlogs = async () => {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/v1/admin/blog/get");
+      const data = await res.json();
+      if (!data.success)
+        throw new Error(data.message || "Failed to fetch blogs");
+      console.log("dtatata", data.blogs);
+      dispatch(setBlogs(data.blogs));
+    } catch (err: any) {
+      toast.error(err.message || "Failed to load blogs");
+      console.log("error", err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-   const fetchBlogs = async () => {
-      setLoading(true);
-      try {
-        const res = await fetch("/api/v1/admin/blog/get");
-        const data = await res.json();
-        if (!data.success)
-          throw new Error(data.message || "Failed to fetch blogs");
-        console.log("dtatata", data.blogs);
-        dispatch(setBlogs(data.blogs));
-      } catch (err: any) {
-        toast.error(err.message || "Failed to load blogs");
-        console.log("error", err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-  
-    useEffect(() => {
-      fetchBlogs();
-    }, []);
+  useEffect(() => {
+    fetchBlogs();
+  }, []);
 
   const featuredBlog = blogs.find((blog) => blog.featured);
   const regularPosts = blogs.filter((blog) => !blog.featured);
@@ -61,7 +59,7 @@ export default function Blog() {
       year: "numeric",
       month: "long",
       day: "numeric",
-    }
+    },
   );
   return (
     <Layout>
@@ -140,83 +138,103 @@ export default function Blog() {
 
       {/* Blog Grid */}
       <section className="section-padding bg-muted/30">
-        <div className="container-custom">
+        {regularPosts.length === 0 ? (
           <motion.div
+            key="empty-state"
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="col-span-full text-center text-muted-foreground py-20 text-lg font-medium"
           >
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground">
-              Latest Articles
-            </h2>
+            No blog posts available at the moment.
           </motion.div>
+        ) : (
+          <div className="container-custom">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-12"
+            >
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground">
+                Latest Articles
+              </h2>
+            </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {regularPosts.map((post, index) => (
-              <motion.article
-                key={post._id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-medium transition-all duration-500 hover:-translate-y-2"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <motion.img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover"
-                    whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.6 }}
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-medium">
-                      {post.category}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                    <div className="flex items-center gap-1">
-                      <Calendar size={12} />
-                      <span>
-                        {new Date(post.createdAt).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "long",
-                          day: "numeric",
-                        })}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {regularPosts.map((post, index) => (
+                <motion.article
+                  key={post._id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  className="group bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-medium transition-all duration-500 hover:-translate-y-2"
+                >
+                  <div className="relative h-48 overflow-hidden">
+                    <motion.img
+                      src={post.image}
+                      alt={post.title}
+                      className="w-full h-full object-cover"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="px-3 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-medium">
+                        {post.category}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1">
-                      <Clock size={12} />
-                      <span>{post.readTime}</span>
-                    </div>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                    {post.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                    {post.excerpt}
-                  </p>
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <User size={12} />
-                      <span>{post.author}</span>
+                  <div className="p-6">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
+                      <div className="flex items-center gap-1">
+                        <Calendar size={12} />
+                        <span>
+                          {new Date(post.createdAt).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                            },
+                          )}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Clock size={12} />
+                        <span>{post.readTime}</span>
+                      </div>
                     </div>
-                    <Button onClick={() => router.push(`/blog/${post.slug}`)} variant="ghost" size="sm" className="text-primary">
-                      Read
-                      <ArrowRight size={14} />
-                    </Button>
+
+                    <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                      {post.excerpt}
+                    </p>
+
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <User size={12} />
+                        <span>{post.author}</span>
+                      </div>
+                      <Button
+                        onClick={() => router.push(`/blog/${post.slug}`)}
+                        variant="ghost"
+                        size="sm"
+                        className="text-primary"
+                      >
+                        Read
+                        <ArrowRight size={14} />
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </section>
 
       {/* Newsletter CTA */}

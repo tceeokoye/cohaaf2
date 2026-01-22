@@ -67,7 +67,7 @@ export default function CampaignsPage() {
   return (
     <Layout>
       <PageHero
-        images={[heroCampaigns, outreach1, community3]}
+        images={[ outreach1, community3]}
         badge="Our Campaigns"
         title="Making a Real Difference"
         subtitle="Support our ongoing initiatives to transform lives and communities across Nigeria."

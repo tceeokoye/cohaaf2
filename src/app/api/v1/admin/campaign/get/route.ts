@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import clientPromise from "@/lib/db";
 
-// allowed origins for CORS
+
 const ALLOWED_ORIGINS = ["http://localhost:3000", "https://cohaaf2.vercel.app"];
 
 export async function GET(req: NextRequest) {
@@ -19,9 +19,9 @@ export async function GET(req: NextRequest) {
     const db = client.db("ngo");
     const collection = db.collection("campaigns");
 
-    // Fetch query params if needed, e.g., ?status=active
+  
     const url = new URL(req.url);
-    const status = url.searchParams.get("status"); // "active" for users
+    const status = url.searchParams.get("status"); 
 
     let query = {};
 

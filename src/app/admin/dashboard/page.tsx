@@ -17,7 +17,7 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
-import { jwtDecode } from "jwt-decode"; // ✅ named import
+import { jwtDecode } from "jwt-decode"; 
 import { useSelector } from "react-redux";
 import { RootState } from "@/store";
 

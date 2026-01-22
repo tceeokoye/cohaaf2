@@ -34,10 +34,10 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children,
+  children, className
 }: {
   children: React.ReactNode;
-}) {
+  className?: string }) {
   return (
     <html lang="en">
       <head>
@@ -63,7 +63,7 @@ export default function RootLayout({
       <body className="w-full ">
         <AnimatePresence mode="wait">
           <Providers>
-            <ClientRootWrapper>{children}</ClientRootWrapper>
+            <ClientRootWrapper className={className}>{children}</ClientRootWrapper>
           </Providers>
         </AnimatePresence>
       </body>

@@ -39,23 +39,29 @@ export default function CampaignsClient({
   return (
     <>
       {/* Category Filter */}
-      <div className="flex flex-wrap justify-center gap-3 mb-12">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-              selectedCategory === cat
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:bg-muted/70"
-            }`}
-          >
-            <div className="flex items-center gap-2">
-              {cat === "All" && <Filter size={16} />}
-              {cat}
-            </div>
-          </button>
-        ))}
+
+
+      <div className="sticky overflow-x-hidden w-full top-[64px] z-40 bg-background/95 px-10 flex  md:-mx-6  border-b border-border mb-10">
+        <section className=" border-b w-full overflow-x-auto border-border  ">
+          <div className="flex py-6 items-center gap-2 overflow-x-auto md:overflow-x-hidden">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                  selectedCategory === cat
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-muted/70"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  {cat === "All" && <Filter size={16} />}
+                  {cat}
+                </div>
+              </button>
+            ))}
+          </div>
+        </section>
       </div>
 
       <AnimatePresence>
@@ -65,7 +71,7 @@ export default function CampaignsClient({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="col-span-full text-center text-muted-foreground py-20 text-lg font-medium"
+            className="col-span-full text-center text-muted-foreground  py-20 text-lg font-medium"
           >
             {selectedCategory === "All"
               ? "No campaigns available at the moment."

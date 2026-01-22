@@ -6,10 +6,11 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Heart, Users, Target, Award, MapPin, Calendar, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import teamPhoto1 from "@/assets/team-photo-1.jpg";
+import teamPhoto1 from "@/assets/team-photo-3.jpg";
 import teamPhoto2 from "@/assets/team-photo-2.jpg";
+import teamPhoto4 from "@/assets/founder.jpeg";
 import teamPhoto3 from "@/assets/team-photo-3.jpg";
-import heroAbout from "@/assets/hero-about.jpg";
+import heroAbout from "@/assets/outreach-2.jpg";
 import event1 from "@/assets/event-1.jpg";
 import event9 from "@/assets/event-9.jpg";
 
@@ -29,7 +30,7 @@ const milestones = [
 
 export default function About() {
   return (
-    <Layout>
+    <Layout className="overflow-x-hidden" >
       {/* Hero Section */}
       <PageHero
         images={[heroAbout, event1, event9]}
@@ -142,7 +143,7 @@ export default function About() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[teamPhoto1, teamPhoto2, teamPhoto3].map((img, index) => (
+            {[teamPhoto1, teamPhoto4, teamPhoto2].map((img, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, scale: 0.9 }}

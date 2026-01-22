@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import gallery3 from "@/assets/gallery-3.jpg";
+import TeamPhoto from "@/assets/team-photo-3.jpg"
 
 const stats = [
   { value: 500, suffix: "+", label: "Children Supported" },
@@ -106,7 +107,7 @@ export const Impact = () => {
           >
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src={gallery3.src}
+                src={TeamPhoto.src}
                 alt="Happy children supported by COHAAF"
                 className="w-full h-auto"
               />

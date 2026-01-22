@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-export default function ClientRootWrapper({ children }: { children: React.ReactNode }) {
+export default function ClientRootWrapper({ children, className }: { children: React.ReactNode, className?: string }) {
   const pathname = usePathname();
   const isLogin = pathname?.includes("/admin/login");
 
@@ -12,5 +12,5 @@ export default function ClientRootWrapper({ children }: { children: React.ReactN
   }
 
   // Otherwise, wrap in some client-specific wrapper (optional)
-  return <div className="min-h-screen w-full overflow-x-hidden ">{children}</div>;
+  return <div className={`min-h-screen w-full ${className || ""}`}>{children}</div>;
 }
