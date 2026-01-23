@@ -4,7 +4,7 @@ import nodemailer from "nodemailer";
 import clientPromise from "@/lib/db"; // Import MongoDB client
 
 // allowed origins for CORS
-const ALLOWED_ORIGINS = ["http://localhost:3000", "https://cohaaf2.vercel.app"];
+const ALLOWED_ORIGINS = ["http://localhost:3000", "https://www.cohaaf.org/", "https://cohaaf2.vercel.app"];
 
 export async function POST(req: NextRequest) {
   try {

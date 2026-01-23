@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 import { ObjectId } from "mongodb";
 
 // allowed origins for CORS
-const ALLOWED_ORIGINS = ["http://localhost:3000", "https://cohaaf2.vercel.app"];
+const ALLOWED_ORIGINS = ["http://localhost:3000", "https://www.cohaaf.org/", "https://cohaaf2.vercel.app"];
 
 export async function DELETE(
   req: NextRequest,
