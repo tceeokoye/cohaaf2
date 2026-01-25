@@ -5,9 +5,9 @@ import "@/index.css";
 import ClientRootWrapper from "./ClientRootWrapper";
 import { AnimatePresence } from "framer-motion";
 export const metadata: Metadata = {
-  title: "COHAAF - Chizaram Ogazi Hope and Aid Foundation",
+  title: "COHAAF",
   description:
-    "COHAAF is a Nigerian NGO dedicated to building orphanage homes, caring for orphaned children, widows, elderly, and developing rural communities across Africa.",
+    "Chizaram Ogazi Hope And Aid Foundation (COHAAF) is a Nigerian NGO dedicated to building orphanage homes, caring for orphaned children, widows, elderly, and developing rural communities across Africa.",
   metadataBase: new URL("https://cohaaf.org"),
 
   icons: {
