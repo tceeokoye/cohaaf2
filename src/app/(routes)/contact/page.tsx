@@ -11,9 +11,9 @@ import heroContact from "@/assets/hero-contact.jpg";
 import community1 from "@/assets/community-1.jpg";
 import event8 from "@/assets/event-8.jpg";
 import { useContact } from "@/hooks/useContact";
-
+import { toast } from "sonner";
 export default function Contact() {
-  const { toast } = useToast();
+ 
   const { sendContactMessage, loading } = useContact();
   const [formData, setFormData] = useState({
     name: "",
@@ -28,10 +28,7 @@ export default function Contact() {
     e.preventDefault();
     try {
       const res = await sendContactMessage(formData);
-      toast({
-        title: res.message || "Message Sent!",
-        description: "Thank you for reaching out. We'll get back to you soon.",
-      });
+      toast.success("Message Set, We will get back to you soon.");
       setFormData({
         name: "",
         email: "",
@@ -41,11 +38,7 @@ export default function Contact() {
         type: "general",
       });
     } catch (err: any) {
-      toast({
-        title: "Failed to Send",
-        description: err.message || "Something went wrong.",
-        variant: "destructive",
-      });
+      toast.error(err.message || "Something went wrong.");
     }
   };
 

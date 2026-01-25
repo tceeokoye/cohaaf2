@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import nodemailer from "nodemailer";
-import clientPromise from "@/lib/db"; // Import MongoDB client
+import clientPromise from "@/lib/db"; // MongoDB client
 
 // allowed origins for CORS
-const ALLOWED_ORIGINS = ["http://localhost:3000", "https://www.cohaaf.org/", "https://cohaaf2.vercel.app"];
+const ALLOWED_ORIGINS = [
+  "http://localhost:3000",
+  "https://www.cohaaf.org",
+  "https://cohaaf2.vercel.app",
+];
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,7 +17,7 @@ export async function POST(req: NextRequest) {
     if (origin && !ALLOWED_ORIGINS.includes(origin)) {
       return NextResponse.json(
         { success: false, message: "CORS policy: Origin not allowed" },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
@@ -22,8 +26,8 @@ export async function POST(req: NextRequest) {
 
     // --- Save to MongoDB ---
     const client = await clientPromise;
-    const db = client.db("ngo"); // your database name
-    const collection = db.collection("contacts"); // your collection name
+    const db = client.db("ngo");
+    const collection = db.collection("contacts");
 
     const messageDoc = {
       name: data.name,
@@ -38,18 +42,20 @@ export async function POST(req: NextRequest) {
     await collection.insertOne(messageDoc);
     console.log("Message saved to MongoDB");
 
-    // --- Send Email ---
+    // --- Send Email via ZeptoMail ---
     const transporter = nodemailer.createTransport({
-      service: "gmail",
+      host: "smtp.zeptomail.com",
+      port: 587, // 465 for SSL
+      secure: false,
       auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_PASS, // App password
+        user: process.env.ZEPTOMAIL_USER,
+        pass: process.env.ZEPTOMAIL_PASS,
       },
     });
 
     await transporter.sendMail({
-      from: `"COHAAF" <${process.env.GMAIL_USER}>`,
-      to: "tceeservices@gmail.com",
+      from: `"COHAAF" <noreply@cohaaf.org>`,
+      to: "support@cohaaf.org", // where you want to receive messages
       replyTo: data.email,
       subject: `Contact Us - ${data.subject}`,
       html: `
@@ -58,17 +64,20 @@ export async function POST(req: NextRequest) {
         <p><strong>Phone:</strong> ${data.phone}</p>
         <p><strong>Subject:</strong> ${data.subject}</p>
         <p><strong>Message:</strong> ${data.message}</p>
-        <p><em>Saved to MongoDB</em></p>
+        <p><em>Saved to Data base</em></p>
       `,
     });
 
-    console.log("Email sent successfully!");
-    return NextResponse.json({ success: true, message: "Message saved and email sent!" });
+    console.log("Email sent successfully via ZeptoMail!");
+    return NextResponse.json({
+      success: true,
+      message: "Message saved and email sent!",
+    });
   } catch (err: any) {
     console.error("Error in /api/v1/contact:", err);
     return NextResponse.json(
       { success: false, message: err.message || "Internal Server Error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
