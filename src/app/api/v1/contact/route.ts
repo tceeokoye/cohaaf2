@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
 
     await transporter.sendMail({
       from: `"COHAAF" <noreply@cohaaf.org>`,
-      to: "support@cohaaf.org", // where you want to receive messages
+      to: "info@cohaaf.org", // where you want to receive messages
       replyTo: data.email,
       subject: `Contact Us - ${data.subject}`,
       html: `
