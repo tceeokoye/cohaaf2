@@ -4,7 +4,7 @@ const nextConfig = {
   swcMinify: true,
   pageExtensions: ['ts', 'tsx'],
    images: {
-    domains: ["res.cloudinary.com"], // ✅ add Cloudinary domain
+    domains: ["res.cloudinary.com"], 
   },
 };
 

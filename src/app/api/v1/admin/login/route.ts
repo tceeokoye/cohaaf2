@@ -3,8 +3,8 @@ import clientPromise from "@/lib/db";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
-// allowed origins for CORS
-const ALLOWED_ORIGINS = ["http://localhost:3000", "https://www.cohaaf.org/", "https://cohaaf2.vercel.app"];
+
+const ALLOWED_ORIGINS = ["http://localhost:3000", "https://www.cohaaf.org", "https://cohaaf2.vercel.app", "https://www.cohaaf.org"];
 
 export async function POST(req: NextRequest) {
   try {
